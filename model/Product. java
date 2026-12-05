@@ -69,4 +69,52 @@ public class Product {
     public boolean isAvailable(int requestedQuantity) {
         return this.stockQuantity >= requestedQuantity;
     }
+
+    public boolean reduceStock(int quantity) {
+        if (isAvailable(quantity)) {
+            this.stockQuantity -= quantity;
+            return true;
+        }
+        return false;
+    }
+
+    public void addStock(int quantity) {
+        if (quantity > 0) {
+            this.stockQuantity += quantity;
+        }
+    }
+
+    public int getDiscountPercent() {
+        return discountPercent;
+    }
+
+    public void setDiscountPercent(int discountPercent) {
+        this.discountPercent = Math.max(0, Math.min(90, discountPercent));
+    }
+
+    public boolean isOnSale() {
+        return discountPercent > 0;
+    }
+
+    public double getFinalPrice() {
+        if (!isOnSale()) return price;
+        return Math.round(price * (100 - discountPercent)) / 100.0;
+    }
+
+    public double getSavings() {
+        return price - getFinalPrice();
+    }
+
+    public String getFormattedPrice() {
+        return Money.format(getFinalPrice());
+    }
+
+    public String getFormattedOriginalPrice() {
+        return Money.format(price);
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + getFormattedPrice() + ")";
+    }
 }
