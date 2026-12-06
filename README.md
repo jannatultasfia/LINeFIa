@@ -148,10 +148,3 @@ This is a demonstration account defined in the source code. Change the credentia
 - Add automated tests and application logging
 - Package the application as an executable installer
 
-## License
-
-No license file was included in the supplied project archive. Add a `LICENSE` file before publishing or redistributing the project.
-
----
-
-**LINeFIa** — A Java Swing E-Commerce Application.
